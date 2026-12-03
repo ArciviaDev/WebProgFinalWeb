@@ -1,3 +1,5 @@
+# Project name is: Game Backlog Tracker
+
 ## Project Setup
 
 The required Node.js modules are included in this repository. However, the `.env` from my end is excluded and you would need to make changes to your own .env file to run the project

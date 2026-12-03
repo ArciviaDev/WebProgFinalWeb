@@ -1,0 +1,236 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Dashboard - Game Backlog Tracker</title>
+
+    <!-- Load the saved theme -->
+    <script src="/theme.js"></script>
+
+    <!-- Tailwind CSS stylesheet -->
+    <link rel="stylesheet" href="/style.css">
+
+</head>
+
+<body class="bg-page text-heading font-sans min-h-screen flex flex-col">
+
+    <!-- ================= HEADER ================= -->
+
+    <header class="bg-panel border-b border-outline">
+
+        <div class="max-w-6xl mx-auto px-6 py-4
+                    flex flex-wrap justify-between items-center gap-4">
+
+            <!-- Website name -->
+            <a href="/dashboard" class="text-xl font-bold text-primary">
+
+                Game Backlog Tracker
+
+            </a>
+
+            <!-- Navigation -->
+            <nav class="flex flex-wrap items-center gap-4">
+
+                <a href="/dashboard"
+                   class="text-primary font-semibold">
+
+                    Dashboard
+
+                </a>
+
+                <!-- Theme toggle button -->
+                <button
+                    id="themeToggle"
+                    type="button"
+                    class="border border-outline text-heading
+                           px-4 py-2 rounded-lg hover:bg-row-hover">
+
+                    ☾ Dark Mode
+
+                </button>
+
+                <!-- Logout form -->
+                <form action="/logout" method="POST">
+
+                    <button
+                        type="submit"
+                        class="border border-danger text-danger
+                               px-4 py-2 rounded-lg hover:bg-row-hover">
+
+                        Logout
+
+                    </button>
+
+                </form>
+
+            </nav>
+
+        </div>
+
+    </header>
+
+    <!-- ================= MAIN CONTENT ================= -->
+
+    <main class="flex-1 w-full max-w-6xl mx-auto px-6 py-12">
+
+        <!-- Welcome section -->
+        <section class="mb-10">
+
+            <p class="text-primary font-semibold tracking-widest
+                      uppercase text-sm mb-3">
+
+                Your Personal Gaming Library
+
+            </p>
+
+            <h1 class="text-3xl md:text-4xl font-bold mb-3">
+
+                Welcome, <span id="username">Player</span>!
+
+            </h1>
+
+            <p class="text-muted">
+
+                Manage your game collection and track your progress.
+
+            </p>
+
+        </section>
+
+        <!-- Notification container -->
+        <div id="notification"
+            class="hidden"
+            role="alert">
+
+            <p id="notificationMessage" class="flex-1"></p>
+
+            <button
+                id="closeNotification"
+                type="button"
+                aria-label="Dismiss notification"
+                class="font-bold text-lg leading-none">
+
+                &times;
+
+            </button>
+
+        </div>
+
+        <!-- ================= GAME BACKLOG ================= -->
+
+        <section class="bg-panel border border-outline
+                        rounded-xl p-6 shadow-sm">
+
+            <!-- Backlog heading -->
+            <div class="flex flex-wrap justify-between
+                        items-center gap-4 mb-6">
+
+                <div>
+
+                    <h2 class="text-2xl font-bold mb-2">
+
+                        My Game Backlog
+
+                    </h2>
+
+                    <p class="text-muted text-sm">
+
+                        View and manage your saved games.
+
+                    </p>
+
+                </div>
+
+                <!-- Add Game button -->
+                <a href="/add-game"
+                   class="bg-primary text-button-text font-semibold
+                          px-5 py-3 rounded-lg hover:bg-primary-hover
+                          transition-colors">
+
+                    + Add Game
+
+                </a>
+
+            </div>
+
+            <!-- Loading or empty backlog message -->
+            <p id="backlogMessage"
+               class="text-muted text-center bg-page
+                      border border-outline rounded-lg p-8">
+
+                Loading your games...
+
+            </p>
+
+            <!-- Game table container -->
+            <div id="gameTableContainer"
+                 class="hidden overflow-x-auto
+                        border border-outline rounded-lg">
+
+                <table class="w-full border-collapse text-left">
+
+                    <!-- Table headings -->
+                    <thead class="bg-page text-muted text-sm">
+
+                        <tr>
+
+                            <th class="p-4 font-semibold">
+                                Title
+                            </th>
+
+                            <th class="p-4 font-semibold">
+                                Genre
+                            </th>
+
+                            <th class="p-4 font-semibold">
+                                Platform
+                            </th>
+
+                            <th class="p-4 font-semibold">
+                                Status
+                            </th>
+
+                            <th class="p-4 font-semibold">
+                                Actions
+                            </th>
+
+                        </tr>
+
+                    </thead>
+
+                    <!-- Games generated by dashboard.js -->
+                    <tbody id="gameTableBody"></tbody>
+
+                </table>
+
+            </div>
+
+        </section>
+
+    </main>
+
+    <!-- ================= FOOTER ================= -->
+
+    <footer class="bg-panel border-t border-outline p-6 text-center">
+
+        <p class="text-muted text-sm">
+
+            Game Backlog Tracker | Your games, your journey.
+
+        </p>
+
+    </footer>
+
+    <!-- Load user information and games -->
+    <script src="/dashboard.js"></script>
+
+    <script src="/notification.js"></script>
+
+</body>
+
+</html>

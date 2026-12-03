@@ -1,0 +1,231 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Login - Game Backlog Tracker</title>
+
+    <!-- Load the saved theme -->
+    <script src="/theme.js"></script>
+
+    <!-- Tailwind CSS stylesheet -->
+    <link rel="stylesheet" href="/style.css">
+
+</head>
+
+<body class="bg-page text-heading font-sans min-h-screen flex flex-col">
+
+    <!-- ================= HEADER ================= -->
+
+    <header class="bg-panel border-b border-outline">
+
+        <div class="max-w-6xl mx-auto px-6 py-4
+                    flex flex-wrap justify-between items-center gap-4">
+
+            <!-- Website name -->
+            <a href="/" class="text-xl font-bold text-primary">
+                Game Backlog Tracker
+            </a>
+
+            <!-- Navigation -->
+            <nav class="flex flex-wrap items-center gap-4">
+
+                <a href="/" class="text-heading hover:text-primary">
+                    Home
+                </a>
+
+                <a href="/register" class="text-heading hover:text-primary">
+                    Register
+                </a>
+
+                <!-- Theme toggle button -->
+                <button
+                    id="themeToggle"
+                    type="button"
+                    class="border border-outline text-heading
+                           px-4 py-2 rounded-lg hover:bg-row-hover">
+
+                    ☾ Dark Mode
+
+                </button>
+
+            </nav>
+
+        </div>
+
+    </header>
+
+    <!-- ================= MAIN CONTENT ================= -->
+
+    <main class="flex-1 flex justify-center items-center px-6 py-12">
+
+        <!-- Login card -->
+        <section class="w-full max-w-md bg-panel border border-outline
+                        rounded-xl p-8 shadow-sm">
+
+            <!-- Login heading -->
+            <div class="text-center mb-8">
+
+                <p class="text-primary text-sm font-semibold
+                          tracking-widest uppercase mb-3">
+
+                    Continue Your Journey
+
+                </p>
+
+                <h1 class="text-3xl font-bold mb-3">
+
+                    Welcome Back
+
+                </h1>
+
+                <p class="text-muted text-sm">
+
+                    Log in to access your personal game library.
+
+                </p>
+
+            </div>
+
+            <!-- Login form -->
+            <form action="/login" method="POST" class="space-y-5">
+
+
+                <!-- Notification container -->
+                <div id="notification"
+                    class="hidden"
+                    role="alert">
+
+                    <p id="notificationMessage" class="flex-1"></p>
+
+                    <button
+                        id="closeNotification"
+                        type="button"
+                        aria-label="Dismiss notification"
+                        class="font-bold text-lg leading-none">
+
+                        &times;
+
+                    </button>
+
+                </div>
+
+                <!-- Login form -->
+                <form action="/login" method="POST" class="space-y-5">
+
+
+                <!-- Username -->
+                <div>
+
+                    <label for="username"
+                           class="block font-medium text-sm mb-2">
+
+                        Username
+
+                    </label>
+
+                    <input
+                        type="text"
+                        id="username"
+                        name="username"
+                        maxlength="50"
+                        placeholder="Enter your username"
+                        autocomplete="username"
+                        class="w-full bg-page text-heading
+                               border border-outline rounded-lg p-3
+                               placeholder:text-muted
+                               focus:outline-none focus:ring-2
+                               focus:ring-primary"
+                        required>
+
+                </div>
+
+                <!-- Password -->
+                <div>
+
+                    <label for="password"
+                           class="block font-medium text-sm mb-2">
+
+                        Password
+
+                    </label>
+
+                    <input
+                        type="password"
+                        id="password"
+                        name="password"
+                        placeholder="Enter your password"
+                        autocomplete="current-password"
+                        class="w-full bg-page text-heading
+                               border border-outline rounded-lg p-3
+                               placeholder:text-muted
+                               focus:outline-none focus:ring-2
+                               focus:ring-primary"
+                        required>
+
+                </div>
+
+                <!-- Submit button -->
+                <button
+                    type="submit"
+                    class="w-full bg-primary text-button-text
+                           font-semibold p-3 rounded-lg
+                           hover:bg-primary-hover transition-colors">
+
+                    Login
+
+                </button>
+
+            </form>
+
+            <!-- Registration link -->
+            <div class="border-t border-outline mt-6 pt-6 text-center">
+
+                <p class="text-muted text-sm">
+
+                    Don't have an account?
+
+                    <a href="/register"
+                       class="text-secondary font-semibold hover:underline">
+
+                        Register
+
+                    </a>
+
+                </p>
+
+                <a href="/"
+                   class="inline-block text-muted text-sm mt-4
+                          hover:text-primary">
+
+                    Back to Home
+
+                </a>
+
+            </div>
+
+        </section>
+
+    </main>
+
+    <!-- ================= FOOTER ================= -->
+
+    <footer class="bg-panel border-t border-outline p-6 text-center">
+
+        <p class="text-muted text-sm">
+
+            Game Backlog Tracker | Your games, your journey.
+
+        </p>
+
+    </footer>
+
+    <script src="/notification.js"></script>
+
+</body>
+
+</html>

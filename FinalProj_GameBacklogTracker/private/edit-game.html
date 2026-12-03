@@ -1,0 +1,314 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Edit Game - Game Backlog Tracker</title>
+
+    <!-- Load the saved theme -->
+    <script src="/theme.js"></script>
+
+    <!-- Tailwind CSS stylesheet -->
+    <link rel="stylesheet" href="/style.css">
+
+</head>
+
+<body class="bg-page text-heading font-sans min-h-screen flex flex-col">
+
+    <!-- ================= HEADER ================= -->
+
+    <header class="bg-panel border-b border-outline">
+
+        <div class="max-w-6xl mx-auto px-6 py-4
+                    flex flex-wrap justify-between items-center gap-4">
+
+            <!-- Website name -->
+            <a href="/dashboard" class="text-xl font-bold text-primary">
+
+                Game Backlog Tracker
+
+            </a>
+
+            <!-- Navigation -->
+            <nav class="flex flex-wrap items-center gap-4">
+
+                <a href="/dashboard"
+                   class="text-heading hover:text-primary">
+
+                    Dashboard
+
+                </a>
+
+                <!-- Theme toggle button -->
+                <button
+                    id="themeToggle"
+                    type="button"
+                    class="border border-outline text-heading
+                           px-4 py-2 rounded-lg hover:bg-row-hover">
+
+                    ☾ Dark Mode
+
+                </button>
+
+                <!-- Logout form -->
+                <form action="/logout" method="POST">
+
+                    <button
+                        type="submit"
+                        class="border border-danger text-danger
+                               px-4 py-2 rounded-lg hover:bg-row-hover">
+
+                        Logout
+
+                    </button>
+
+                </form>
+
+            </nav>
+
+        </div>
+
+    </header>
+
+    <!-- ================= MAIN CONTENT ================= -->
+
+    <main class="flex-1 flex justify-center items-center px-6 py-12">
+
+        <!-- Edit Game card -->
+        <section class="w-full max-w-md bg-panel border border-outline
+                        rounded-xl p-8 shadow-sm">
+
+            <!-- Form heading -->
+            <div class="text-center mb-8">
+
+                <p class="text-primary text-sm font-semibold
+                          tracking-widest uppercase mb-3">
+
+                    Manage Your Library
+
+                </p>
+
+                <h1 class="text-3xl font-bold mb-3">
+
+                    Edit Game
+
+                </h1>
+
+                <p class="text-muted text-sm">
+
+                    Update your game's information and progress.
+
+                </p>
+
+            </div>
+
+                        <!-- Notification container -->
+            <div id="notification"
+                class="hidden"
+                role="alert">
+
+                <p id="notificationMessage" class="flex-1"></p>
+
+                <button
+                    id="closeNotification"
+                    type="button"
+                    aria-label="Dismiss notification"
+                    class="font-bold text-lg leading-none">
+
+                    &times;
+
+                </button>
+
+            </div>
+
+            <!-- Loading message -->
+            <p id="editMessage"
+               class="text-muted text-center bg-page
+                      border border-outline rounded-lg p-4 mb-5">
+
+                Loading game information...
+
+            </p>
+
+            <!-- Edit Game form -->
+            <form id="editGameForm"
+                  method="POST"
+                  class="hidden space-y-5">
+
+                <!-- Game title -->
+                <div>
+
+                    <label for="title"
+                           class="block font-medium text-sm mb-2">
+
+                        Game Title
+
+                    </label>
+
+                    <input
+                        type="text"
+                        id="title"
+                        name="title"
+                        maxlength="150"
+                        placeholder="Enter game title"
+                        class="w-full bg-page text-heading
+                               border border-outline rounded-lg p-3
+                               placeholder:text-muted
+                               focus:outline-none focus:ring-2
+                               focus:ring-primary"
+                        required>
+
+                </div>
+
+                <!-- Genre -->
+                <div>
+
+                    <label for="genre"
+                           class="block font-medium text-sm mb-2">
+
+                        Genre
+
+                    </label>
+
+                    <input
+                        type="text"
+                        id="genre"
+                        name="genre"
+                        maxlength="100"
+                        placeholder="Example: Action RPG"
+                        class="w-full bg-page text-heading
+                               border border-outline rounded-lg p-3
+                               placeholder:text-muted
+                               focus:outline-none focus:ring-2
+                               focus:ring-primary"
+                        required>
+
+                </div>
+
+                <!-- Platform -->
+                <div>
+
+                    <label for="platform"
+                           class="block font-medium text-sm mb-2">
+
+                        Platform
+
+                    </label>
+
+                    <select
+                        id="platform"
+                        name="platform"
+                        class="w-full bg-page text-heading
+                               border border-outline rounded-lg p-3
+                               focus:outline-none focus:ring-2
+                               focus:ring-primary"
+                        required>
+
+                        <option value="">Select a platform</option>
+                        <option value="PC">PC</option>
+                        <option value="PlayStation">PlayStation</option>
+                        <option value="Xbox">Xbox</option>
+                        <option value="Nintendo">Nintendo</option>
+                        <option value="Mobile">Mobile</option>
+                        <option value="Other">Other</option>
+
+                    </select>
+
+                </div>
+
+                <!-- Status -->
+                <div>
+
+                    <label for="status"
+                           class="block font-medium text-sm mb-2">
+
+                        Status
+
+                    </label>
+
+                    <select
+                        id="status"
+                        name="status"
+                        class="w-full bg-page text-heading
+                               border border-outline rounded-lg p-3
+                               focus:outline-none focus:ring-2
+                               focus:ring-primary"
+                        required>
+
+                        <option value="Backlog">Backlog</option>
+                        <option value="Playing">Playing</option>
+                        <option value="Completed">Completed</option>
+                        <option value="On Hold">On Hold</option>
+                        <option value="Dropped">Dropped</option>
+
+                    </select>
+
+                </div>
+
+                <!-- Submit button -->
+                <button
+                    type="submit"
+                    class="w-full bg-primary text-button-text
+                           font-semibold p-3 rounded-lg
+                           hover:bg-primary-hover transition-colors">
+
+                    Save Changes
+
+                </button>
+
+            </form>
+
+            <!-- Back to Dashboard -->
+            <div class="border-t border-outline mt-6 pt-6 text-center">
+
+                <a href="/dashboard"
+                   class="text-secondary font-semibold text-sm
+                          hover:underline">
+
+                    Back to Dashboard
+
+                </a>
+
+                <!-- Display logged-in username -->
+                <p class="text-muted text-sm mt-4">
+
+                    Logged in as:
+                    <span id="username" class="font-semibold">
+                        Player
+                    </span>
+
+                </p>
+
+            </div>
+
+        </section>
+
+    </main>
+
+    <!-- ================= FOOTER ================= -->
+
+    <footer class="bg-panel border-t border-outline p-6 text-center">
+
+        <p class="text-muted text-sm">
+
+            Game Backlog Tracker | Your games, your journey.
+
+        </p>
+
+    </footer>
+
+    <!-- Load user information -->
+    <script src="/dashboard.js"></script>
+
+    <!-- Load the selected game's information -->
+    <script src="/edit-game.js"></script>
+
+    <script src="/notification.js"></script>
+
+</body>
+
+</html>

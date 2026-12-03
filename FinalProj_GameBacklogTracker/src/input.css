@@ -1,0 +1,97 @@
+
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+/* ========================================
+    MIDNIGHT OCEAN - LIGHT MODE
+   ======================================== */
+
+:root {
+
+    --background: #F0F7FA;
+    --surface: #FFFFFF;
+    --border: #C8DFE8;
+
+    --primary: #0F766E;
+    --primary-hover: #115E59;
+    --secondary: #0369A1;
+
+    --text-primary: #163344;
+    --text-secondary: #526D7D;
+    --button-text: #FFFFFF;
+
+    --danger: #DC2626;
+    --row-hover: #E5F0F5;
+
+    color-scheme: light;
+
+}
+
+/* ========================================
+    MIDNIGHT OCEAN - DARK MODE
+   ======================================== */
+
+.dark {
+
+    --background: #0B1320;
+    --surface: #152536;
+    --border: #294457;
+
+    --primary: #14B8A6;
+    --primary-hover: #2DD4BF;
+    --secondary: #38BDF8;
+
+    --text-primary: #E6F1F5;
+    --text-secondary: #91ADB9;
+    --button-text: #0B1320;
+
+    --danger: #F87171;
+    --row-hover: #1D3245;
+
+    color-scheme: dark;
+
+}
+
+/* ========================================
+    TAILWIND CUSTOM COLORS
+   ======================================== */
+
+@theme inline {
+
+    --color-page: var(--background);
+    --color-panel: var(--surface);
+    --color-outline: var(--border);
+
+    --color-primary: var(--primary);
+    --color-primary-hover: var(--primary-hover);
+    --color-secondary: var(--secondary);
+
+    --color-heading: var(--text-primary);
+    --color-muted: var(--text-secondary);
+    --color-button-text: var(--button-text);
+
+    --color-danger: var(--danger);
+    --color-row-hover: var(--row-hover);
+
+}
+
+/* ========================================
+    GLOBAL STYLING
+   ======================================== */
+
+body {
+
+    font-family: Arial, sans-serif;
+    background-color: var(--background);
+    color: var(--text-primary);
+
+    transition: background-color 0.2s,
+                color 0.2s;
+
+}
+
+button {
+
+    cursor: pointer;
+
+}
